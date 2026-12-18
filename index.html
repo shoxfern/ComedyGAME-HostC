@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>《穿越千年的祝福》零基礎新手主持人・手機場控中樞</title>
+  <title>《穿越千年的祝福》主持人</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -242,7 +242,7 @@
     </div>
 
     <div class="mobile-shell px-3 pt-2 pb-2 space-y-2">
-      <!-- 第一排：階段切換 + 新手速懂 + 倒數計時 -->
+      <!-- 第一排：階段切換 -->
       <div class="flex items-center justify-between gap-1.5">
         <div class="flex items-center gap-1 min-w-0 flex-1">
           <button onclick="changePhase(-1)" aria-label="上一步" class="w-9 h-9 rounded-xl bg-[#3A3026] hover:bg-[#4F4235] text-[#D4BE98] flex items-center justify-center text-xs font-bold shrink-0">◀</button>
@@ -252,7 +252,7 @@
               <span id="topPhaseTitle" class="font-serif-tc font-bold text-xs sm:text-sm truncate text-[#FAF4E6]">開場前導動畫</span>
             </div>
             <button onclick="event.stopPropagation(); openBeginnerModal();" class="text-[10px] text-[#F5D996] underline mt-0.5 font-bold">
-              ？新手 1 分鐘速懂
+              ？ 1 分鐘速懂
             </button>
           </div>
           <button onclick="changePhase(1)" aria-label="下一步" class="w-9 h-9 rounded-xl bg-[#3A3026] hover:bg-[#4F4235] text-[#D4BE98] flex items-center justify-center text-xs font-bold shrink-0">▶</button>
@@ -275,7 +275,7 @@
       <!-- 第二排：「我是誰？」視角切換膠囊列 -->
       <div class="grid grid-cols-4 gap-1 bg-[#14100D]/70 p-1 rounded-xl border border-[#9C7A49]/40" id="perspectiveBar">
         <button onclick="setPerspective('all')" data-p="all" class="p-btn py-1.5 rounded-lg text-[11px] font-bold transition-all">全部</button>
-        <button onclick="setPerspective('weihan')" data-p="weihan" class="p-btn py-1.5 rounded-lg text-[11px] font-bold transition-all">韋翰(主持)</button>
+        <button onclick="setPerspective('weihan')" data-p="weihan" class="p-btn py-1.5 rounded-lg text-[11px] font-bold transition-all">韋翰</button>
         <button onclick="setPerspective('yingzhi')" data-p="yingzhi" class="p-btn py-1.5 rounded-lg text-[11px] font-bold transition-all">應智(說書)</button>
         <button onclick="setPerspective('control')" data-p="control" class="p-btn py-1.5 rounded-lg text-[11px] font-bold transition-all">睿妤/宇彤</button>
       </div>
@@ -607,7 +607,7 @@
   <div id="sosSheet" class="bottom-sheet" role="dialog" aria-modal="true">
     <div class="px-4 pt-3.5 pb-2.5 border-b border-[#882B28]/40 flex items-center justify-between shrink-0 bg-[#882B28] text-white rounded-t-[22px]">
       <div>
-        <h3 class="font-serif-tc font-black text-base">🆘 玩家來找我・新手主持情境急救箱</h3>
+        <h3 class="font-serif-tc font-black text-base">🆘 玩家來找我・主持情境急救箱</h3>
         <p class="text-[11px] text-[#FAF4E6]/90">遇到狀況別緊張，點開卡片直接照唸照做！</p>
       </div>
       <button onclick="closeSosSheet()" class="w-9 h-9 rounded-full bg-white/15 text-white font-bold flex items-center justify-center shrink-0">✕</button>
@@ -615,11 +615,11 @@
     <div id="sosBody" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
   </div>
 
-  <!-- ==================== ？新手 1 分鐘速懂彈窗 ==================== -->
+  <!-- ==================== ？ 1 分鐘速懂彈窗 ==================== -->
   <div id="beginnerBackdrop" class="sheet-backdrop" onclick="closeBeginnerModal()"></div>
   <div id="beginnerModal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[70] w-[92%] max-w-md max-h-[85vh] overflow-y-auto scroll-card p-5 hidden">
     <div class="flex items-center justify-between border-b border-[#9C7A49]/40 pb-2 mb-3">
-      <h3 class="font-serif-tc font-black text-lg text-[#882B28]">📖 新手主持 1 分鐘速懂懶人包</h3>
+      <h3 class="font-serif-tc font-black text-lg text-[#882B28]">📖 主持 1 分鐘速懂懶人包</h3>
       <button onclick="closeBeginnerModal()" class="w-8 h-8 rounded-full bg-[#EAE0CC] font-bold text-xs">✕</button>
     </div>
     <div class="space-y-3 text-xs text-[#1F1B17] leading-relaxed">
@@ -2126,7 +2126,7 @@
     }
 
     // =========================================================================
-    // 10. 🆘 情境急救箱、新手速懂彈窗、重設 Modal
+    // 10. 🆘 情境急救箱、速懂彈窗、重設 Modal
     // =========================================================================
     function openSosSheet() {
       document.getElementById('sosBody').innerHTML = SOS_ITEMS.map(item => `
