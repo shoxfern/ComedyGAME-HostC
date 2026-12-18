@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《穿越千年的祝福》01 呂底亞 LYDIA｜互動式玩法引導</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       全域設計系統：牛皮紙古卷美學 + 骨螺紫與火漆紅點綴
+       ============================================================ */
+    :root {
+      --paper-light: #F7F1E2;
+      --paper-mid: #EFE6D2;
+      --paper-dark: #E4D5B7;
+      --paper-deep: #D4C09B;
+      --ink-main: #241C15;
+      --ink-sub: #544538;
+      --gold-light: #C9A66B;
+      --gold-mid: #9C7A49;
+      --gold-dark: #765422;
+      --purple-main: #5A2D64;
+      --purple-dark: #3E1C46;
+      --purple-soft: rgba(90, 45, 100, 0.10);
+      --wax-red: #882B28;
+      --wax-dark: #5E1B19;
+      --wax-soft: rgba(136, 43, 40, 0.10);
+      --shadow-soft: 0 10px 30px rgba(48, 33, 18, 0.14);
+      --shadow-card: 0 4px 16px rgba(48, 33, 18, 0.09);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --font-serif: 'Noto Serif TC', 'PMingLiU', 'Songti TC', serif;
+      --font-en: 'Cinzel', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: #E4D5B7;
+      color: var(--ink-main);
+      font-family: var(--font-serif);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* 多層次牛皮紙背景 + 四周復古暗角暈影 */
+    body {
+      background:
+        radial-gradient(ellipse at 20% 15%, rgba(255, 250, 238, 0.65) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 80%, rgba(196, 168, 122, 0.35) 0%, transparent 55%),
+        linear-gradient(155deg, var(--paper-light) 0%, var(--paper-mid) 48%, var(--paper-dark) 100%);
+      position: relative;
+    }
+
+    /* 紙張纖維雜訊覆蓋層 */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.32;
+      mix-blend-mode: multiply;
+    }
+
+    /* 四周復古暗角暈影 */
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(circle at center, transparent 58%, rgba(62, 41, 18, 0.24) 100%);
+    }
+
+    /* 背景飄浮暖金微塵 Canvas */
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* ============================================================
+       開場儀式：火漆蠟封拆封動畫 Overlay
+       ============================================================ */
+    #landingOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at center, rgba(247, 241, 226, 0.96) 0%, rgba(228, 213, 183, 0.98) 65%, rgba(188, 162, 120, 0.98) 100%);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #landingOverlay.unfolding {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .cover-scroll {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      background: linear-gradient(160deg, #FBF6EA 0%, #EFE4CC 55%, #E4D3B2 100%);
+      border: 2px solid var(--gold-dark);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: 0 24px 60px rgba(42, 26, 12, 0.28), inset 0 0 40px rgba(156, 122, 73, 0.16);
+      text-align: center;
+    }
+
+    .cover-scroll-inner {
+      position: relative;
+      border: 1.5px solid var(--gold-mid);
+      border-radius: 10px;
+      padding: 34px 24px 30px;
+      overflow: hidden;
+    }
+
+    /* 四角落卷草角飾 */
+    .corner-ornament {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      opacity: 0.78;
+    }
+    .corner-tl { top: 8px; left: 8px; }
+    .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .corner-br { bottom: 8px; right: 8px; transform: scale(-1); }
+
+    .cover-era {
+      font-size: 0.85rem;
+      letter-spacing: 0.35em;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cover-game-title {
+      font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      color: var(--ink-main);
+      margin-bottom: 4px;
+    }
+
+    .cover-subtitle {
+      font-size: 0.92rem;
+      color: var(--ink-sub);
+      letter-spacing: 0.12em;
+      margin-bottom: 22px;
+    }
+
+    /* 火漆蠟封與古羅盤容器 */
+    .wax-seal-stage {
+      position: relative;
+      width: 168px;
+      height: 168px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .compass-ring-spin {
+      position: absolute;
+      inset: 0;
+      animation: slowSpin 26s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle at 32% 28%, #B23E3A 0%, #882B28 45%, #5A2D64 92%);
+      box-shadow:
+        0 8px 20px rgba(74, 22, 34, 0.42),
+        inset 0 3px 6px rgba(255, 220, 180, 0.35),
+        inset 0 -5px 10px rgba(34, 10, 22, 0.55);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #F7EBD2;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+      box-shadow:
+        0 12px 26px rgba(90, 45, 100, 0.48),
+        inset 0 3px 8px rgba(255, 228, 185, 0.45);
+    }
+
+    .wax-seal-btn.cracking {
+      animation: sealCrack 0.65s ease forwards;
+    }
+
+    @keyframes sealCrack {
+      0% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.05) rotate(-4deg); }
+      40% { transform: scale(1.08) rotate(4deg); }
+      60% { transform: scale(1.12) rotate(-2deg); filter: brightness(1.3); }
+      100% { transform: scale(1.35); opacity: 0; filter: brightness(1.8); }
+    }
+
+    .wax-seal-en {
+      font-family: var(--font-en);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: #F2D7A4;
+    }
+
+    .wax-seal-zh {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      margin-top: 2px;
+    }
+
+    .cover-role-band {
+      background: linear-gradient(90deg, transparent, rgba(90, 45, 100, 0.10) 20%, rgba(90, 45, 100, 0.14) 50%, rgba(90, 45, 100, 0.10) 80%, transparent);
+      border-top: 1px solid var(--gold-mid);
+      border-bottom: 1px solid var(--gold-mid);
+      padding: 12px 10px;
+      margin-bottom: 22px;
+    }
+
+    .cover-role-name {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--purple-main);
+      letter-spacing: 0.14em;
+    }
+
+    .cover-role-en {
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      letter-spacing: 0.25em;
+      color: var(--gold-dark);
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-light);
+      background: linear-gradient(135deg, var(--purple-main) 0%, var(--purple-dark) 100%);
+      color: #FBF4E4;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(62, 28, 70, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(62, 28, 70, 0.42);
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      filter: grayscale(0.3);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-mid);
+      background: rgba(251, 246, 234, 0.85);
+      color: var(--ink-main);
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #F4E9D2;
+      border-color: var(--gold-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-wax {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid #D99B8C;
+      background: linear-gradient(135deg, var(--wax-red) 0%, var(--wax-dark) 100%);
+      color: #FBF4E4;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(136, 43, 40, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .btn-wax:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-wax:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* ============================================================
+       主畫面容器與頂部羅盤導覽列
+       ============================================================ */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-header {
+      background: linear-gradient(180deg, rgba(251, 246, 234, 0.94), rgba(240, 230, 208, 0.92));
+      border: 1.5px solid var(--gold-mid);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .role-badge {
+      background: var(--purple-main);
+      color: #FBF4E4;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-h1 {
+      font-size: clamp(1.05rem, 3.5vw, 1.32rem);
+      font-weight: 900;
+      color: var(--ink-main);
+      letter-spacing: 0.06em;
+    }
+
+    .brand-en {
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      color: var(--gold-dark);
+      margin-left: 4px;
+    }
+
+    /* 復古羅盤進度條 */
+    .compass-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      position: relative;
+    }
+
+    .nav-step-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      color: var(--ink-sub);
+      font-family: var(--font-serif);
+      transition: all 0.25s ease;
+    }
+
+    .nav-step-btn:hover {
+      background: rgba(156, 122, 73, 0.10);
+    }
+
+    .nav-step-btn.active {
+      background: rgba(90, 45, 100, 0.10);
+      border-color: var(--purple-main);
+      color: var(--purple-main);
+      font-weight: 700;
+    }
+
+    .nav-step-btn.completed .step-dot {
+      background: var(--gold-dark);
+      color: #FBF4E4;
+      border-color: var(--gold-dark);
+    }
+
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-mid);
+      background: var(--paper-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .nav-step-btn.active .step-dot {
+      background: var(--purple-main);
+      color: #FBF4E4;
+      border-color: var(--purple-main);
+      box-shadow: 0 0 0 4px rgba(90, 45, 100, 0.16);
+    }
+
+    .step-label {
+      font-size: 0.78rem;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    /* ============================================================
+       古卷主內容框（雙框金線＋四角落角飾）
+       ============================================================ */
+    .scroll-stage {
+      position: relative;
+      flex: 1;
+      background: linear-gradient(165deg, #FBF6EA 0%, #F2E9D5 55%, #E9DAC0 100%);
+      border: 2px solid var(--gold-dark);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+    }
+
+    .scroll-stage-inner {
+      position: relative;
+      border: 1.5px solid var(--gold-mid);
+      border-radius: 10px;
+      padding: 26px 24px 28px;
+      min-height: 520px;
+    }
+
+    @media (max-width: 640px) {
+      .scroll-stage-inner {
+        padding: 20px 14px 22px;
+      }
+    }
+
+    .act-panel {
+      display: none;
+      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .act-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .act-header {
+      border-bottom: 1.5px solid rgba(156, 122, 73, 0.45);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .act-eyebrow {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: var(--purple-main);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .act-title {
+      font-size: clamp(1.28rem, 4vw, 1.65rem);
+      font-weight: 900;
+      color: var(--ink-main);
+      letter-spacing: 0.04em;
+    }
+
+    .act-lead {
+      font-size: 0.96rem;
+      color: var(--ink-sub);
+      margin-top: 4px;
+    }
+
+    /* 共用牛皮紙卡片 */
+    .parchment-card {
+      background: rgba(255, 251, 242, 0.78);
+      border: 1.2px solid rgba(156, 122, 73, 0.55);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ============================================================
+       Step 1：錢袋金幣彈跳 + 中立羅盤指針
+       ============================================================ */
+    .step1-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .step1-grid { grid-template-columns: 1fr; }
+    }
+
+    .pouch-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      position: relative;
+      text-align: center;
+    }
+
+    .coin-drop-zone {
+      position: relative;
+      width: 140px;
+      height: 120px;
+      margin-bottom: 8px;
+    }
+
+    .falling-coin {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFF0B3 0%, #D9A441 55%, #8C6219 100%);
+      border: 1.5px solid #765422;
+      color: #54370B;
+      font-weight: 900;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(84, 55, 11, 0.3);
+      opacity: 0;
+    }
+
+    .falling-coin.animate {
+      animation: coinBounceIn 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes coinBounceIn {
+      0% { transform: translateY(-48px) scale(0.7); opacity: 0; }
+      60% { transform: translateY(16px) scale(1.06); opacity: 1; }
+      80% { transform: translateY(6px) scale(0.96); opacity: 1; }
+      100% { transform: translateY(12px) scale(1); opacity: 1; }
+    }
+
+    .coin-counter {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--gold-dark);
+    }
+
+    /* 中立羅盤 */
+    .compass-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .compass-choices {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .choice-pill {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--gold-mid);
+      background: rgba(251, 246, 234, 0.9);
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .choice-pill:hover, .choice-pill.selected {
+      border-color: var(--purple-main);
+      background: var(--purple-soft);
+      color: var(--purple-main);
+    }
+
+    .needle-wrap {
+      width: 130px;
+      height: 76px;
+      position: relative;
+      margin: 4px 0 8px;
+    }
+
+    #compassNeedle {
+      transform-origin: 65px 62px;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: neutralSway 3.6s ease-in-out infinite;
+    }
+
+    #compassNeedle.locked-left {
+      animation: none;
+      transform: rotate(-42deg);
+    }
+
+    #compassNeedle.locked-right {
+      animation: none;
+      transform: rotate(42deg);
+    }
+
+    @keyframes neutralSway {
+      0%, 100% { transform: rotate(-28deg); }
+      50% { transform: rotate(28deg); }
+    }
+
+    .compass-tip-box {
+      font-size: 0.88rem;
+      color: var(--ink-sub);
+      background: rgba(156, 122, 73, 0.11);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      width: 100%;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-list li {
+      padding: 10px 14px;
+      background: rgba(255, 251, 242, 0.72);
+      border-left: 3.5px solid var(--purple-main);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.95rem;
+    }
+
+    .info-list li strong {
+      color: var(--purple-main);
+    }
+
+    /* ============================================================
+       Step 2：互動模擬器（貨船進港 + 商會通關證）
+       ============================================================ */
+    .sim-treasury-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(90, 45, 100, 0.12), rgba(156, 122, 73, 0.16));
+      border: 1.5px solid var(--gold-mid);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .treasury-val {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--gold-dark);
+      transition: transform 0.25s ease;
+    }
+
+    .treasury-val.bump {
+      transform: scale(1.22);
+      color: var(--purple-main);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .map-canvas-box {
+      position: relative;
+      background: linear-gradient(180deg, #EFE3C7 0%, #E3D1AE 100%);
+      border: 1.5px solid var(--gold-mid);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .ship-group {
+      transition: transform 1.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .ship-group.sailing-1 {
+      transform: translate(110px, -18px);
+    }
+
+    .ship-group.sailing-2 {
+      transform: translate(225px, -6px);
+    }
+
+    .flow-bubble {
+      background: rgba(255, 251, 242, 0.94);
+      border: 1px dashed var(--purple-main);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: var(--ink-main);
+      margin-top: 10px;
+      display: none;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .flow-bubble.show {
+      display: block;
+    }
+
+    /* 商會通關證防禦舞台 */
+    .shield-stage {
+      position: relative;
+      height: 170px;
+      background: radial-gradient(circle at center, rgba(251, 246, 234, 0.9), rgba(228, 213, 183, 0.7));
+      border: 1.5px solid var(--gold-mid);
+      border-radius: var(--radius-md);
+      margin: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .shield-aura {
+      position: absolute;
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-light);
+      box-shadow: 0 0 24px rgba(201, 166, 107, 0.65), inset 0 0 18px rgba(201, 166, 107, 0.35);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .shield-aura.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .attack-seal {
+      position: absolute;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--wax-red);
+      color: #FBF4E4;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(136, 43, 40, 0.35);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .attack-left { left: 8px; top: 50%; transform: translateY(-50%); }
+    .attack-right { right: 8px; top: 50%; transform: translateY(-50%); }
+
+    .attack-left.strike {
+      animation: strikeLeft 1.2s ease forwards;
+    }
+    .attack-right.strike {
+      animation: strikeRight 1.2s ease forwards;
+    }
+
+    @keyframes strikeLeft {
+      0% { left: -40px; opacity: 0; }
+      20% { opacity: 1; }
+      55% { left: calc(50% - 102px); opacity: 1; transform: translateY(-50%) scale(1.05); }
+      70% { left: calc(50% - 115px); transform: translateY(-70%) rotate(-18deg); opacity: 1; }
+      100% { left: -20px; transform: translateY(-110%) rotate(-35deg); opacity: 0; }
+    }
+
+    @keyframes strikeRight {
+      0% { right: -40px; opacity: 0; }
+      20% { opacity: 1; }
+      55% { right: calc(50% - 102px); opacity: 1; transform: translateY(-50%) scale(1.05); }
+      70% { right: calc(50% - 115px); transform: translateY(-70%) rotate(18deg); opacity: 1; }
+      100% { right: -20px; transform: translateY(-110%) rotate(35deg); opacity: 0; }
+    }
+
+    .immune-toast {
+      position: absolute;
+      bottom: 10px;
+      background: var(--purple-main);
+      color: #FBF4E4;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.35s ease;
+    }
+
+    .immune-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       Step 3：三大個人任務互動卷軸
+       ============================================================ */
+    .quest-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quest-card {
+      position: relative;
+      background: rgba(255, 251, 242, 0.84);
+      border: 1.5px solid var(--gold-mid);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .quest-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .quest-num {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--purple-main);
+    }
+
+    .stamp-done {
+      display: inline-block;
+      padding: 3px 12px;
+      border: 2px solid var(--gold-dark);
+      border-radius: 6px;
+      color: var(--gold-dark);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      transform: rotate(-6deg) scale(1.4);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stamp-done.stamped {
+      opacity: 1;
+      transform: rotate(-6deg) scale(1);
+    }
+
+    .deadline-banner {
+      background: var(--wax-soft);
+      border: 1.2px dashed var(--wax-red);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      color: var(--wax-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin: 10px 0 12px;
+    }
+
+    /* 撕毀帳本動畫區 */
+    .ledger-tear-stage {
+      position: relative;
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 12px;
+    }
+
+    .ledger-half {
+      width: 112px;
+      height: 68px;
+      background: linear-gradient(135deg, #F3E5C8, #DFC89E);
+      border: 1.5px solid var(--wax-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--wax-dark);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+    }
+
+    .ledger-left {
+      border-right: 1.5px dashed var(--wax-red);
+      border-radius: 6px 0 0 6px;
+    }
+
+    .ledger-right {
+      border-left: none;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .ledger-tear-stage.torn .ledger-left {
+      transform: translate(-48px, 14px) rotate(-18deg);
+      opacity: 0;
+    }
+
+    .ledger-tear-stage.torn .ledger-right {
+      transform: translate(48px, 18px) rotate(22deg);
+      opacity: 0;
+    }
+
+    .torn-msg {
+      position: absolute;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--purple-main);
+      opacity: 0;
+      transition: opacity 0.45s ease 0.35s;
+    }
+
+    .ledger-tear-stage.torn .torn-msg {
+      opacity: 1;
+    }
+
+    /* 匿名贈幣演練區 */
+    .guest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .guest-btn {
+      padding: 12px 8px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--gold-mid);
+      background: rgba(251, 246, 234, 0.92);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-serif);
+      color: var(--ink-main);
+      transition: all 0.2s ease;
+    }
+
+    .guest-btn:hover {
+      border-color: var(--purple-main);
+      transform: translateY(-2px);
+    }
+
+    .guest-btn.selected {
+      border-color: var(--purple-main);
+      background: var(--purple-soft);
+      box-shadow: 0 0 0 3px rgba(90, 45, 100, 0.14);
+    }
+
+    .guest-btn.gifted {
+      border-color: var(--gold-dark);
+      background: rgba(156, 122, 73, 0.18);
+    }
+
+    .guest-feedback {
+      font-size: 0.88rem;
+      min-height: 24px;
+      color: var(--wax-red);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    /* ============================================================
+       Step 4：實戰行動路線圖 + 黑市速查
+       ============================================================ */
+    .timeline-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .timeline-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .round-tab {
+      padding: 12px 8px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--gold-mid);
+      background: rgba(251, 246, 234, 0.85);
+      cursor: pointer;
+      text-align: center;
+      font-family: var(--font-serif);
+      transition: all 0.25s ease;
+    }
+
+    .round-tab .r-code {
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      color: var(--gold-dark);
+      font-weight: 700;
+      display: block;
+    }
+
+    .round-tab .r-name {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--ink-main);
+    }
+
+    .round-tab.active {
+      background: var(--purple-main);
+      border-color: var(--purple-main);
+      box-shadow: 0 6px 16px rgba(90, 45, 100, 0.28);
+    }
+
+    .round-tab.active .r-code { color: #E8D2A6; }
+    .round-tab.active .r-name { color: #FBF4E4; }
+
+    .round-detail-box {
+      background: rgba(255, 251, 242, 0.88);
+      border: 1.5px solid var(--purple-main);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 18px;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .black-market-box {
+      background: rgba(36, 28, 21, 0.05);
+      border: 1.2px solid var(--gold-mid);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .bm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .bm-grid { grid-template-columns: 1fr; }
+    }
+
+    .bm-item {
+      background: rgba(255, 251, 242, 0.85);
+      border: 1px solid rgba(156, 122, 73, 0.45);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+
+    /* ============================================================
+       Step 5：防呆快篩與啟程落印動畫
+       ============================================================ */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--gold-mid);
+      background: rgba(255, 251, 242, 0.86);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: left;
+      width: 100%;
+      font-family: var(--font-serif);
+      color: var(--ink-main);
+    }
+
+    .check-item:hover {
+      border-color: var(--purple-main);
+      background: rgba(255, 251, 242, 0.98);
+    }
+
+    .check-item.checked {
+      border-color: var(--purple-main);
+      background: rgba(90, 45, 100, 0.08);
+    }
+
+    .ink-box {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      border: 2px solid var(--gold-dark);
+      background: var(--paper-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .ink-check-path {
+      stroke-dasharray: 40;
+      stroke-dashoffset: 40;
+      transition: stroke-dashoffset 0.4s ease;
+    }
+
+    .check-item.checked .ink-check-path {
+      stroke-dashoffset: 0;
+    }
+
+    .departure-seal-box {
+      text-align: center;
+      padding: 22px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed var(--gold-mid);
+      background: rgba(251, 246, 234, 0.72);
+      transition: all 0.5s ease;
+    }
+
+    .departure-seal-box.ready {
+      border-style: solid;
+      border-color: var(--purple-main);
+      background: linear-gradient(135deg, rgba(90, 45, 100, 0.10), rgba(201, 166, 107, 0.16));
+    }
+
+    .grand-stamp {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      border: 4px double var(--wax-red);
+      color: var(--wax-red);
+      margin: 0 auto 12px;
+      opacity: 0;
+      transform: scale(2.2) rotate(-18deg);
+      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .departure-seal-box.ready .grand-stamp {
+      opacity: 1;
+      transform: scale(1) rotate(-8deg);
+    }
+
+    /* ============================================================
+       底部導覽列
+       ============================================================ */
+    .bottom-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- SVG 紙張纖維雜訊濾鏡 -->
+  <svg class="paper-grain" width="100%" height="100%" aria-hidden="true">
+    <filter id="kraftNoise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0.25" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#kraftNoise)" />
+  </svg>
+
+  <!-- 四周暗角暈影與暖金微塵 Canvas -->
+  <div class="vignette-overlay" aria-hidden="true"></div>
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
+
+  <!-- ============================================================
+       開場儀式：火漆蠟封拆封動畫
+       ============================================================ -->
+  <div id="landingOverlay" role="dialog" aria-label="拆封呂底亞機密卷宗">
+    <div class="cover-scroll">
+      <div class="cover-scroll-inner">
+        <!-- 四角落卷草角飾 -->
+        <svg class="corner-ornament corner-tl" viewBox="0 0 32 32"><path d="M2 28 V6 Q2 2 6 2 H28 M8 22 V10 Q8 8 10 8 H22" fill="none" stroke="#9C7A49" stroke-width="1.8"/></svg>
+        <svg class="corner-ornament corner-tr" viewBox="0 0 32 32"><path d="M2 28 V6 Q2 2 6 2 H28 M8 22 V10 Q8 8 10 8 H22" fill="none" stroke="#9C7A49" stroke-width="1.8"/></svg>
+        <svg class="corner-ornament corner-bl" viewBox="0 0 32 32"><path d="M2 28 V6 Q2 2 6 2 H28 M8 22 V10 Q8 8 10 8 H22" fill="none" stroke="#9C7A49" stroke-width="1.8"/></svg>
+        <svg class="corner-ornament corner-br" viewBox="0 0 32 32"><path d="M2 28 V6 Q2 2 6 2 H28 M8 22 V10 Q8 8 10 8 H22" fill="none" stroke="#9C7A49" stroke-width="1.8"/></svg>
+
+        <p class="cover-era">西 元 三 十 三 年</p>
+        <h1 class="cover-game-title">穿越千年的祝福</h1>
+        <p class="cover-subtitle">橄欖枝客棧・個人機密卷宗</p>
+
+        <div class="wax-seal-stage" id="waxSealStage" title="點擊拆封火漆蠟封">
+          <svg class="compass-ring-spin" viewBox="0 0 168 168" aria-hidden="true">
+            <circle cx="84" cy="84" r="78" fill="none" stroke="#9C7A49" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <circle cx="84" cy="84" r="68" fill="none" stroke="#765422" stroke-width="1.5"/>
+            <polygon points="84,4 89,22 79,22" fill="#9C7A49"/>
+            <polygon points="84,164 89,146 79,146" fill="#9C7A49"/>
+            <polygon points="4,84 22,89 22,79" fill="#9C7A49"/>
+            <polygon points="164,84 146,89 146,79" fill="#9C7A49"/>
+          </svg>
+          <button type="button" class="wax-seal-btn" id="waxSealBtn" aria-label="拆封卷宗">
+            <span class="wax-seal-en">LYDIA</span>
+            <span class="wax-seal-zh">拆封</span>
+          </button>
+        </div>
+
+        <div class="cover-role-band">
+          <div class="cover-role-name">01｜呂底亞</div>
+          <div class="cover-role-en">LYDIA · 推雅推喇紫布商人</div>
+        </div>
+
+        <button type="button" class="btn-primary" id="openScrollBtn">
+          拆封卷宗・開始導覽 ▸
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       主畫面：頂部羅盤進度條 + 5 幕古卷引導 + 底部導覽
+       ============================================================ -->
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-row">
+        <div class="brand-title">
+          <span class="role-badge">01 中立陣營</span>
+          <h2 class="brand-h1">呂底亞<span class="brand-en">LYDIA</span></h2>
+        </div>
+        <button type="button" class="btn-secondary" id="resetAllBtn" style="padding: 6px 14px; font-size: 0.84rem;">
+          ↺ 重置體驗
+        </button>
+      </div>
+
+      <nav class="compass-nav" aria-label="導覽步驟">
+        <button type="button" class="nav-step-btn active" data-step="1">
+          <span class="step-dot">I</span>
+          <span class="step-label">角色盤面</span>
+        </button>
+        <button type="button" class="nav-step-btn" data-step="2">
+          <span class="step-dot">II</span>
+          <span class="step-label">技能模擬</span>
+        </button>
+        <button type="button" class="nav-step-btn" data-step="3">
+          <span class="step-dot">III</span>
+          <span class="step-label">三大任務</span>
+        </button>
+        <button type="button" class="nav-step-btn" data-step="4">
+          <span class="step-dot">IV</span>
+          <span class="step-label">行動路線</span>
+        </button>
+        <button type="button" class="nav-step-btn" data-step="5">
+          <span class="step-dot">V</span>
+          <span class="step-label">出征快篩</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="scroll-stage">
+      <div class="scroll-stage-inner">
+        <svg class="corner-ornament corner-tl" viewBox="0 0 32 32"><path d="M2 28 V6 Q2 2 6 2 H28 M8 22 V10 Q8 8 10 8 H22" fill="none" stroke="#9C7A49" stroke-width="1.8"/></svg>
+        <svg class="corner-ornament corner-tr" viewBox="0 0 32 32"><path d="M2 28 V6 Q2 2 6 2 H28 M8 22 V10 Q8 8 10 8 H22" fill="none" stroke="#9C7A49" stroke-width="1.8"/></svg>
+        <svg class="corner-ornament corner-bl" viewBox="0 0 32 32"><path d="M2 28 V6 Q2 2 6 2 H28 M8 22 V10 Q8 8 10 8 H22" fill="none" stroke="#9C7A49" stroke-width="1.8"/></svg>
+        <svg class="corner-ornament corner-br" viewBox="0 0 32 32"><path d="M2 28 V6 Q2 2 6 2 H28 M8 22 V10 Q8 8 10 8 H22" fill="none" stroke="#9C7A49" stroke-width="1.8"/></svg>
+
+        <!-- ==================== STEP 1 ==================== -->
+        <section class="act-panel active" id="step1">
+          <div class="act-header">
+            <p class="act-eyebrow">STEP 01 · ROLE OVERVIEW</p>
+            <h2 class="act-title">角色定位與盤面速覽：推雅推喇紫布大金主</h2>
+            <p class="act-lead">你是全場最具暴富潛力的中立大金主，善用資金與談判左右耶路撒冷客棧的風向。</p>
+          </div>
+
+          <div class="step1-grid">
+            <!-- 起始金幣彈跳落袋 -->
+            <div class="parchment-card pouch-stage">
+              <div class="coin-drop-zone" id="coinDropZone">
+                <div class="falling-coin" id="coin1" style="left: 24px; top: 18px;">金</div>
+                <div class="falling-coin" id="coin2" style="left: 56px; top: 8px;">金</div>
+                <div class="falling-coin" id="coin3" style="left: 88px; top: 18px;">金</div>
+                <svg width="140" height="72" viewBox="0 0 140 72" style="position:absolute; bottom:0; left:0;">
+                  <path d="M38 22 Q70 8 102 22 L114 58 Q70 72 26 58 Z" fill="#5A2D64" stroke="#9C7A49" stroke-width="2"/>
+                  <path d="M46 20 Q70 28 94 20" fill="none" stroke="#C9A66B" stroke-width="2.5"/>
+                  <text x="70" y="50" text-anchor="middle" fill="#F7EBD2" font-size="13" font-weight="700">紫布商錢袋</text>
+                </svg>
+              </div>
+              <div class="coin-counter">起始金幣：<span id="startCoinNum">0</span> 枚</div>
+              <p style="font-size:0.84rem; color:var(--ink-sub); margin-top:4px;">起始道具：無 ｜ 開場線索卡：1 張</p>
+            </div>
+
+            <!-- 中立陣營羅盤 -->
+            <div class="parchment-card compass-stage">
+              <p style="font-size:0.9rem; font-weight:700; color:var(--purple-main); margin-bottom:8px;">點擊左右兩側，查看中立陣營站邊提示</p>
+              <div class="compass-choices">
+                <button type="button" class="choice-pill" id="btnSideRelease">釋放耶穌</button>
+                <button type="button" class="choice-pill" id="btnSideCrucify">釘死耶穌</button>
+              </div>
+              <div class="needle-wrap">
+                <svg width="130" height="76" viewBox="0 0 130 76">
+                  <path d="M15 62 A50 50 0 0 1 115 62" fill="none" stroke="#9C7A49" stroke-width="2" stroke-dasharray="4 3"/>
+                  <g id="compassNeedle">
+                    <polygon points="65,12 71,62 59,62" fill="#5A2D64"/>
+                    <circle cx="65" cy="62" r="6" fill="#9C7A49" stroke="#241C15" stroke-width="1.5"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="compass-tip-box" id="compassTipBox">
+                中立陣營可自由決定最終立場，只要「投中最終多數勝方」即算站對邊！
+              </div>
+            </div>
+          </div>
+
+          <ul class="info-list">
+            <li><strong>陣營定位：</strong>中立陣營（終極審判可自由投「釋放耶穌」或「釘死耶穌」；提醒：若最終票數平手，算「釋放耶穌」獲勝）。</li>
+            <li><strong>起始資源：</strong>金幣 3 枚 ｜ 起始道具：無 ｜ 開場線索卡：1 張（自由討論時可找人交換情報）。</li>
+            <li><strong>奪冠公式：</strong>3 項個人任務全成 ＋ 終極審判投中多數勝方 ＋ 符合前兩項條件者中金幣最多 ＝ <strong>全場唯一冠軍</strong>。</li>
+          </ul>
+        </section>
+
+        <!-- ==================== STEP 2 ==================== -->
+        <section class="act-panel" id="step2">
+          <div class="act-header">
+            <p class="act-eyebrow">STEP 02 · SKILL SIMULATOR</p>
+            <h2 class="act-title">互動模擬器：【貨船進港】與「商會通關證」</h2>
+            <p class="act-lead">親手操作呂底亞的進帳與防禦機制，熟悉怎麼在客棧裡穩賺又護盤。</p>
+          </div>
+
+          <div class="sim-treasury-bar">
+            <div>
+              <span style="font-size:0.88rem; color:var(--ink-sub);">模擬隨身金庫：</span>
+              <span class="treasury-val" id="simGoldVal">3 金幣</span>
+            </div>
+            <button type="button" class="btn-secondary" id="resetSimBtn" style="padding:6px 14px; font-size:0.84rem;">
+              ↺ 重置模擬金庫
+            </button>
+          </div>
+
+          <div class="sim-grid">
+            <!-- 左：貨船進港 -->
+            <div class="parchment-card">
+              <h3 style="font-size:1.05rem; color:var(--purple-main); margin-bottom:4px;">1. 專屬技能【貨船進港】（全場限 2 次）</h3>
+              <p style="font-size:0.86rem; color:var(--ink-sub);">每次發動皆可向銀行領取 ＋5 金幣，兩次全開共入帳 10 金幣。</p>
+
+              <div class="map-canvas-box">
+                <svg viewBox="0 0 320 120" width="100%" height="115" aria-label="推雅推喇至猶太海港航道圖">
+                  <!-- 海面波紋 -->
+                  <path d="M10 95 Q45 87 80 95 T150 95 T220 95 T310 95" fill="none" stroke="#BFA87E" stroke-width="1.5"/>
+                  <!-- 虛線航道 -->
+                  <path d="M42 78 Q155 40 272 68" fill="none" stroke="#765422" stroke-width="2" stroke-dasharray="5 5"/>
+                  <!-- 起點與終點 -->
+                  <circle cx="42" cy="78" r="6" fill="#5A2D64"/>
+                  <text x="42" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#241C15">推雅推喇</text>
+                  <circle cx="272" cy="68" r="8" fill="#C9A66B" stroke="#765422" stroke-width="2" id="portGlow"/>
+                  <text x="272" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#241C15">猶太海港</text>
+                  <!-- 紫帆商船 -->
+                  <g class="ship-group" id="merchantShip">
+                    <path d="M24 72 L58 72 L52 82 L30 82 Z" fill="#6E4720"/>
+                    <path d="M40 72 L40 42 L56 66 Z" fill="#5A2D64"/>
+                    <path d="M38 72 L38 48 L27 66 Z" fill="#882B28"/>
+                  </g>
+                </svg>
+              </div>
+
+              <button type="button" class="btn-primary" id="sailShipBtn" style="width:100%;">
+                發動【貨船進港】（剩餘 2/2 次）
+              </button>
+
+              <div class="flow-bubble" id="shipFlowBubble">
+                <strong>執行流程：</strong>自由討論時寫好無聲密報紙條交主控台（睿妤、宇彤）→ 下回合前 5 分鐘說書階段結算入帳 <strong>＋5 金幣</strong>！
+              </div>
+
+              <p style="font-size:0.82rem; color:var(--ink-sub); margin-top:10px;">
+                ※ 提醒：無聲密報紙條<strong>有需要才遞交</strong>，不強制每回合報到；想演戲混淆視聽也可勾「純簽到掩護」。
+              </p>
+            </div>
+
+            <!-- 右：商會通關證 -->
+            <div class="parchment-card">
+              <h3 style="font-size:1.05rem; color:var(--gold-dark); margin-bottom:4px;">2. 專屬特權「商會通關證」（限購 1 次）</h3>
+              <p style="font-size:0.86rem; color:var(--ink-sub);">花 2 金幣向主控台購買，當回合免疫【強制收稅】與【舉報抓人】。</p>
+
+              <div class="shield-stage" id="shieldStage">
+                <div class="shield-aura" id="shieldAura"></div>
+                <div style="text-align:center; z-index:2;">
+                  <div style="width:54px; height:54px; margin:0 auto 4px; border-radius:50%; background:var(--purple-main); color:#FBF4E4; display:flex; align-items:center; justify-content:center; font-weight:900; border:2px solid var(--gold-light);">呂</div>
+                  <div style="font-size:0.8rem; font-weight:700;">呂底亞</div>
+                </div>
+                <div class="attack-seal attack-left" id="atkTax">強制收稅</div>
+                <div class="attack-seal attack-right" id="atkArrest">舉報抓人</div>
+                <div class="immune-toast" id="immuneToast">已免疫抵銷！</div>
+              </div>
+
+              <div class="btn-row-wrap" style="margin-top:0;">
+                <button type="button" class="btn-wax" id="buyPassBtn" style="flex:1;">
+                  花 2 金購買「商會通關證」
+                </button>
+                <button type="button" class="btn-secondary" id="replayDefenseBtn" style="display:none; width:100%;">
+                  ↻ 重播防禦演示
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 3 ==================== -->
+        <section class="act-panel" id="step3">
+          <div class="act-header">
+            <p class="act-eyebrow">STEP 03 · PERSONAL QUESTS</p>
+            <h2 class="act-title">三大個人任務互動拆解</h2>
+            <p class="act-lead">點擊下方按鈕親手演練三項任務的達成條件，記住關鍵細節不踩雷。</p>
+          </div>
+
+          <div class="quest-stack">
+            <!-- 任務一 -->
+            <div class="quest-card">
+              <div class="quest-head">
+                <span class="quest-num">任務一：遊戲結束時，手上實際持有「優先採購書」</span>
+                <span class="stamp-done" id="stampQ1">達成</span>
+              </div>
+              <p style="font-size:0.9rem; color:var(--ink-sub); margin-bottom:10px;">
+                開局打聽誰是稅吏長，直接出價談判買入「優先採購書」，並妥善保管防止遭竊。
+              </p>
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+                <button type="button" class="btn-primary" id="btnQuest1" style="padding:9px 20px; font-size:0.9rem;">
+                  向稅吏長談判買入「優先採購書」
+                </button>
+                <span id="q1Status" style="font-size:0.88rem; font-weight:700; color:var(--gold-dark);"></span>
+              </div>
+            </div>
+
+            <!-- 任務二 -->
+            <div class="quest-card">
+              <div class="quest-head">
+                <span class="quest-num">任務二：拿到「商會賄賂帳本」交主控台銷毀，或結束時未被公開</span>
+                <span class="stamp-done" id="stampQ2">危機解除・達成</span>
+              </div>
+              <div class="deadline-banner">
+                關鍵死線：對方只能在「第三回合前 5 分鐘說書階段」公開指控！務必搶在這之前買回或請人偷回銷毀。
+              </div>
+              <div class="ledger-tear-stage" id="ledgerStage">
+                <div class="ledger-half ledger-left">商會賄賂</div>
+                <div class="ledger-half ledger-right">機密帳本</div>
+                <div class="torn-msg">「商會賄賂帳本」已由主控台當場撕毀！</div>
+              </div>
+              <button type="button" class="btn-wax" id="btnQuest2" style="width:100%;">
+                交主控台撕毀「商會賄賂帳本」
+              </button>
+            </div>
+
+            <!-- 任務三 -->
+            <div class="quest-card">
+              <div class="quest-head">
+                <span class="quest-num">任務三：透過主控台匿名贈送 2 位不同玩家各 3 金幣（不可自曝身分）</span>
+                <span class="stamp-done" id="stampQ3">達成 (2/2)</span>
+              </div>
+              <p style="font-size:0.88rem; color:var(--ink-sub);">
+                點選任 2 位「不同」房客，體驗委託主控台（睿妤、宇彤）匿名轉交 3 金幣：
+              </p>
+              <div class="guest-grid">
+                <button type="button" class="guest-btn" data-guest="甲">
+                  <span style="font-size:1.3rem;">👤</span>
+                  <strong>房客甲</strong>
+                  <span style="font-size:0.78rem; color:var(--ink-sub);" id="guestTag甲">尚未贈送</span>
+                </button>
+                <button type="button" class="guest-btn" data-guest="乙">
+                  <span style="font-size:1.3rem;">👤</span>
+                  <strong>房客乙</strong>
+                  <span style="font-size:0.78rem; color:var(--ink-sub);" id="guestTag乙">尚未贈送</span>
+                </button>
+                <button type="button" class="guest-btn" data-guest="丙">
+                  <span style="font-size:1.3rem;">👤</span>
+                  <strong>房客丙</strong>
+                  <span style="font-size:0.78rem; color:var(--ink-sub);" id="guestTag丙">尚未贈送</span>
+                </button>
+              </div>
+              <button type="button" class="btn-primary" id="btnQuest3" style="width:100%; padding:10px 18px; font-size:0.92rem;">
+                委託主控台匿名轉交 3 金幣（進度：<span id="q3Count">0</span>/2）
+              </button>
+              <div class="guest-feedback" id="q3Feedback"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 4 ==================== -->
+        <section class="act-panel" id="step4">
+          <div class="act-header">
+            <p class="act-eyebrow">STEP 04 · ACTION ROADMAP</p>
+            <h2 class="act-title">實戰行動路線圖與耶路撒冷黑市速查</h2>
+            <p class="act-lead">點選各回合卡片，掌握呂底亞從開局到終極審判的最佳節奏。</p>
+          </div>
+
+          <div class="timeline-tabs" role="tablist">
+            <button type="button" class="round-tab active" data-round="r1">
+              <span class="r-code">ROUND 1</span>
+              <span class="r-name">開局布局</span>
+            </button>
+            <button type="button" class="round-tab" data-round="r2">
+              <span class="r-code">ROUND 2</span>
+              <span class="r-name">截帳買書</span>
+            </button>
+            <button type="button" class="round-tab" data-round="r3">
+              <span class="r-code">ROUND 3</span>
+              <span class="r-name">拆彈收尾</span>
+            </button>
+            <button type="button" class="round-tab" data-round="final">
+              <span class="r-code">FINALE</span>
+              <span class="r-name">終極審判</span>
+            </button>
+          </div>
+
+          <div class="round-detail-box" id="roundDetailBox"></div>
+
+          <div class="black-market-box">
+            <h3 style="font-size:0.98rem; color:var(--gold-dark); font-weight:900;">耶路撒冷黑市商店速查（自由討論期間至主控台購買）</h3>
+            <div class="bm-grid">
+              <div class="bm-item">
+                <strong>「匿名大字報」｜2 金幣</strong>
+                <p style="color:var(--ink-sub); margin-top:3px;">不限次數，手寫 25 字內訊息，下回合說書時由說書人匿名公開朗讀。</p>
+              </div>
+              <div class="bm-item">
+                <strong>「貼身保鏢」｜2 金幣</strong>
+                <p style="color:var(--ink-sub); margin-top:3px;">每人限 1 次，當回合免疫一次偷竊或強制收稅（未遭針對不退費）。</p>
+              </div>
+              <div class="bm-item">
+                <strong>「緊急保釋券」｜4 金幣</strong>
+                <p style="color:var(--ink-sub); margin-top:3px;">全場限 2 張，掛上通緝牌時交主控台立刻解鎖，對方拿不到罰款。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 5 ==================== -->
+        <section class="act-panel" id="step5">
+          <div class="act-header">
+            <p class="act-eyebrow">STEP 05 · FINAL CHECKLIST</p>
+            <h2 class="act-title">出征前 30 秒防呆快篩</h2>
+            <p class="act-lead">點擊勾選以下三項呂底亞最關鍵的注意事項，蓋下推雅推喇大商會啟程印記！</p>
+          </div>
+
+          <div class="check-list">
+            <button type="button" class="check-item" data-check="1">
+              <span class="ink-box">
+                <svg width="20" height="20" viewBox="0 0 24 24"><path class="ink-check-path" d="M4 13 L10 19 L20 6" fill="none" stroke="#5A2D64" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>我知道「商會賄賂帳本」必須趕在 <strong>R3 前 5 分鐘說書階段前</strong> 處理，否則可能被公開破任務。</span>
+            </button>
+
+            <button type="button" class="check-item" data-check="2">
+              <span class="ink-box">
+                <svg width="20" height="20" viewBox="0 0 24 24"><path class="ink-check-path" d="M4 13 L10 19 L20 6" fill="none" stroke="#5A2D64" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>我知道匿名送 2 位不同玩家各 3 金必須交由 <strong>主控台（睿妤、宇彤）</strong> 轉交，不可自己私下直接塞錢自曝。</span>
+            </button>
+
+            <button type="button" class="check-item" data-check="3">
+              <span class="ink-box">
+                <svg width="20" height="20" viewBox="0 0 24 24"><path class="ink-check-path" d="M4 13 L10 19 L20 6" fill="none" stroke="#5A2D64" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>我知道自己有 2 金專屬「商會通關證」（免疫收稅＋抓人），且最後投票<strong>平手算「釋放耶穌」獲勝</strong>。</span>
+            </button>
+          </div>
+
+          <div class="departure-seal-box" id="departureBox">
+            <div class="grand-stamp" aria-hidden="true">
+              <span style="font-size:0.74rem; letter-spacing:0.15em; font-weight:700;">推雅推喇大商會</span>
+              <span style="font-size:1.35rem; font-weight:900; letter-spacing:0.12em; margin:4px 0;">啟程印記</span>
+              <span style="font-family:var(--font-en); font-size:0.72rem; letter-spacing:0.16em;">AD XXXIII</span>
+            </div>
+            <p id="departureText" style="font-size:1.02rem; font-weight:700; color:var(--ink-sub);">
+              請依序勾選上方三項防呆確認（0/3）
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- 底部上一步／下一步導覽 -->
+    <footer class="bottom-nav">
+      <button type="button" class="btn-secondary" id="prevStepBtn" disabled>◂ 上一步</button>
+      <span id="stepCounterText" style="font-family:var(--font-en); font-size:0.88rem; color:var(--gold-dark); font-weight:700;">STEP 1 / 5</span>
+      <button type="button" class="btn-primary" id="nextStepBtn" style="padding:10px 24px;">下一步 ▸</button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         1. 背景暖金微塵粒子動畫（60fps 輕量 Canvas）
+         ============================================================ */
+      const canvas = document.getElementById('dustCanvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function initParticles() {
+        particles = [];
+        const count = Math.min(42, Math.floor(window.innerWidth / 28));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.2 + 0.8,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: -Math.random() * 0.35 - 0.08,
+            alpha: Math.random() * 0.45 + 0.15
+          });
+        }
+      }
+
+      function animateDust() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = canvas.height + 10;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(186, 144, 72, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animateDust);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initParticles();
+      });
+      resizeCanvas();
+      initParticles();
+      animateDust();
+
+      /* ============================================================
+         2. 狀態管理與步驟切換
+         ============================================================ */
+      let currentStep = 1;
+      const totalSteps = 5;
+
+      const panels = document.querySelectorAll('.act-panel');
+      const navBtns = document.querySelectorAll('.nav-step-btn');
+      const prevBtn = document.getElementById('prevStepBtn');
+      const nextBtn = document.getElementById('nextStepBtn');
+      const counterText = document.getElementById('stepCounterText');
+
+      function goToStep(step) {
+        currentStep = Math.max(1, Math.min(totalSteps, step));
+        panels.forEach((p, idx) => p.classList.toggle('active', idx + 1 === currentStep));
+        navBtns.forEach((b, idx) => {
+          const s = idx + 1;
+          b.classList.toggle('active', s === currentStep);
+          b.classList.toggle('completed', s < currentStep);
+        });
+        prevBtn.disabled = currentStep === 1;
+        nextBtn.disabled = currentStep === totalSteps;
+        nextBtn.textContent = currentStep === totalSteps ? '已達最終幕' : '下一步 ▸';
+        counterText.textContent = `STEP ${currentStep} / ${totalSteps}`;
+
+        if (currentStep === 1) {
+          triggerStartCoinAnim();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navBtns.forEach(btn => {
+        btn.addEventListener('click', () => goToStep(Number(btn.dataset.step)));
+      });
+      prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
+      nextBtn.addEventListener('click', () => goToStep(currentStep + 1));
+
+      /* ============================================================
+         3. 開場火漆拆封儀式
+         ============================================================ */
+      const landingOverlay = document.getElementById('landingOverlay');
+      const waxSealBtn = document.getElementById('waxSealBtn');
+      const openScrollBtn = document.getElementById('openScrollBtn');
+
+      function openDossier() {
+        waxSealBtn.classList.add('cracking');
+        setTimeout(() => {
+          landingOverlay.classList.add('unfolding');
+          triggerStartCoinAnim();
+        }, 420);
+      }
+
+      waxSealBtn.addEventListener('click', openDossier);
+      openScrollBtn.addEventListener('click', openDossier);
+
+      /* ============================================================
+         4. Step 1：起始金幣彈跳 + 中立羅盤互動
+         ============================================================ */
+      const startCoinNum = document.getElementById('startCoinNum');
+      const coins = [
+        document.getElementById('coin1'),
+        document.getElementById('coin2'),
+        document.getElementById('coin3')
+      ];
+
+      function triggerStartCoinAnim() {
+        startCoinNum.textContent = '0';
+        coins.forEach(c => c.classList.remove('animate'));
+        void document.body.offsetWidth;
+        coins.forEach((c, i) => {
+          setTimeout(() => {
+            c.classList.add('animate');
+            startCoinNum.textContent = String(i + 1);
+          }, i * 260 + 120);
+        });
+      }
+
+      const needle = document.getElementById('compassNeedle');
+      const btnSideRelease = document.getElementById('btnSideRelease');
+      const btnSideCrucify = document.getElementById('btnSideCrucify');
+      const compassTipBox = document.getElementById('compassTipBox');
+
+      btnSideRelease.addEventListener('click', () => {
+        btnSideRelease.classList.add('selected');
+        btnSideCrucify.classList.remove('selected');
+        needle.classList.remove('locked-right');
+        needle.classList.add('locked-left');
+        compassTipBox.textContent = '選擇「釋放耶穌」：只要最終票數領先或平手，即算站中多數勝方！';
+      });
+
+      btnSideCrucify.addEventListener('click', () => {
+        btnSideCrucify.classList.add('selected');
+        btnSideRelease.classList.remove('selected');
+        needle.classList.remove('locked-left');
+        needle.classList.add('locked-right');
+        compassTipBox.textContent = '選擇「釘死耶穌」：須確保該陣營最終票數嚴格過半（平手算輸），才算站中勝方！';
+      });
+
+      /* ============================================================
+         5. Step 2：技能與防禦互動模擬器
+         ============================================================ */
+      let simGold = 3;
+      let shipUsesLeft = 2;
+      let passBought = false;
+
+      const simGoldVal = document.getElementById('simGoldVal');
+      const sailShipBtn = document.getElementById('sailShipBtn');
+      const merchantShip = document.getElementById('merchantShip');
+      const shipFlowBubble = document.getElementById('shipFlowBubble');
+      const buyPassBtn = document.getElementById('buyPassBtn');
+      const replayDefenseBtn = document.getElementById('replayDefenseBtn');
+      const shieldAura = document.getElementById('shieldAura');
+      const atkTax = document.getElementById('atkTax');
+      const atkArrest = document.getElementById('atkArrest');
+      const immuneToast = document.getElementById('immuneToast');
+
+      function updateSimGold(newVal) {
+        simGold = newVal;
+        simGoldVal.textContent = `${simGold} 金幣`;
+        simGoldVal.classList.remove('bump');
+        void simGoldVal.offsetWidth;
+        simGoldVal.classList.add('bump');
+        setTimeout(() => simGoldVal.classList.remove('bump'), 320);
+      }
+
+      sailShipBtn.addEventListener('click', () => {
+        if (shipUsesLeft <= 0) return;
+        shipUsesLeft--;
+        if (shipUsesLeft === 1) {
+          merchantShip.classList.add('sailing-1');
+          sailShipBtn.textContent = '發動【貨船進港】（剩餘 1/2 次）';
+        } else {
+          merchantShip.classList.remove('sailing-1');
+          merchantShip.classList.add('sailing-2');
+          sailShipBtn.textContent = '【貨船進港】次數已用完（0/2）';
+          sailShipBtn.disabled = true;
+        }
+        shipFlowBubble.classList.add('show');
+        setTimeout(() => updateSimGold(simGold + 5), 550);
+      });
+
+      function playDefenseDemo() {
+        atkTax.classList.remove('strike');
+        atkArrest.classList.remove('strike');
+        immuneToast.classList.remove('show');
+        void atkTax.offsetWidth;
+        atkTax.classList.add('strike');
+        atkArrest.classList.add('strike');
+        setTimeout(() => immuneToast.classList.add('show'), 620);
+      }
+
+      buyPassBtn.addEventListener('click', () => {
+        if (passBought || simGold < 2) return;
+        passBought = true;
+        updateSimGold(simGold - 2);
+        buyPassBtn.textContent = '已購買「商會通關證」（限購 1 次）';
+        buyPassBtn.disabled = true;
+        shieldAura.classList.add('active');
+        replayDefenseBtn.style.display = 'inline-flex';
+        setTimeout(playDefenseDemo, 300);
+      });
+
+      replayDefenseBtn.addEventListener('click', playDefenseDemo);
+
+      function resetSimulator() {
+        simGold = 3;
+        shipUsesLeft = 2;
+        passBought = false;
+        simGoldVal.textContent = '3 金幣';
+        merchantShip.classList.remove('sailing-1', 'sailing-2');
+        sailShipBtn.disabled = false;
+        sailShipBtn.textContent = '發動【貨船進港】（剩餘 2/2 次）';
+        shipFlowBubble.classList.remove('show');
+        buyPassBtn.disabled = false;
+        buyPassBtn.textContent = '花 2 金購買「商會通關證」';
+        replayDefenseBtn.style.display = 'none';
+        shieldAura.classList.remove('active');
+        atkTax.classList.remove('strike');
+        atkArrest.classList.remove('strike');
+        immuneToast.classList.remove('show');
+      }
+
+      document.getElementById('resetSimBtn').addEventListener('click', resetSimulator);
+
+      /* ============================================================
+         6. Step 3：三大個人任務互動拆解
+         ============================================================ */
+      const btnQuest1 = document.getElementById('btnQuest1');
+      const stampQ1 = document.getElementById('stampQ1');
+      const q1Status = document.getElementById('q1Status');
+
+      btnQuest1.addEventListener('click', () => {
+        btnQuest1.disabled = true;
+        btnQuest1.textContent = '已取得「優先採購書」';
+        q1Status.textContent = '金幣已付，蓋著火漆印的「優先採購書」已收入手牌！';
+        stampQ1.classList.add('stamped');
+      });
+
+      const btnQuest2 = document.getElementById('btnQuest2');
+      const ledgerStage = document.getElementById('ledgerStage');
+      const stampQ2 = document.getElementById('stampQ2');
+
+      btnQuest2.addEventListener('click', () => {
+        btnQuest2.disabled = true;
+        btnQuest2.textContent = '帳本已撕毀銷毀';
+        ledgerStage.classList.add('torn');
+        setTimeout(() => stampQ2.classList.add('stamped'), 380);
+      });
+
+      let selectedGuest = null;
+      const giftedGuests = new Set();
+      const guestBtns = document.querySelectorAll('.guest-btn');
+      const btnQuest3 = document.getElementById('btnQuest3');
+      const q3Count = document.getElementById('q3Count');
+      const q3Feedback = document.getElementById('q3Feedback');
+      const stampQ3 = document.getElementById('stampQ3');
+
+      guestBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          guestBtns.forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedGuest = btn.dataset.guest;
+          q3Feedback.textContent = '';
+        });
+      });
+
+      btnQuest3.addEventListener('click', () => {
+        if (giftedGuests.size >= 2) return;
+        if (!selectedGuest) {
+          q3Feedback.style.color = 'var(--wax-red)';
+          q3Feedback.textContent = '請先點選一位房客，再委託主控台匿名轉交喔！';
+          return;
+        }
+        if (giftedGuests.has(selectedGuest)) {
+          q3Feedback.style.color = 'var(--wax-red)';
+          q3Feedback.textContent = '須贈送 2 位不同玩家喔！請改選另一位房客。';
+          return;
+        }
+        giftedGuests.add(selectedGuest);
+        const tag = document.getElementById(`guestTag${selectedGuest}`);
+        if (tag) tag.textContent = '已收匿名 3 金';
+        guestBtns.forEach(b => {
+          if (b.dataset.guest === selectedGuest) b.classList.add('gifted');
+          b.classList.remove('selected');
+        });
+        q3Count.textContent = String(giftedGuests.size);
+        q3Feedback.style.color = 'var(--purple-main)';
+        q3Feedback.textContent = `已透過主控台（睿妤、宇彤）將 3 金幣匿名轉交給房客${selectedGuest}！`;
+        selectedGuest = null;
+
+        if (giftedGuests.size === 2) {
+          btnQuest3.disabled = true;
+          stampQ3.classList.add('stamped');
+        }
+      });
+
+      /* ============================================================
+         7. Step 4：實戰行動路線圖
+         ============================================================ */
+      const roundData = {
+        r1: {
+          title: '第一回合（R1）｜開局布局',
+          points: [
+            '優先發動第 1 次【貨船進港】充實本金，讓自己在談判桌上握有絕對籌碼。',
+            '自由討論時找人交換線索卡，打聽誰握有「優先採購書」與「商會賄賂帳本」。',
+            '順便觀察場上誰手頭最緊、最缺金幣，作為後續匿名贈幣或結盟的候選對象。'
+          ]
+        },
+        r2: {
+          title: '第二回合（R2）｜截帳買書',
+          points: [
+            '視資金需求發動第 2 次【貨船進港】，並向稅吏長高價買下「優先採購書」。',
+            '務必想辦法買回或私下請擅長偷竊的玩家協助拿回「商會賄賂帳本」，拿到後立刻交主控台撕毀！',
+            '資金雄厚時容易成為目標，記得買 2 金專屬「商會通關證」或黑市 2 金「貼身保鏢」護盤。'
+          ]
+        },
+        r3: {
+          title: '第三回合（R3）｜拆彈收尾',
+          points: [
+            '確保「商會賄賂帳本」在 R3 前 5 分鐘說書階段前已處理妥當，絕不讓對方公開指控。',
+            '確認已透過主控台完成 2 筆各 3 金的匿名贈幣（共 6 金），可優先資助能幫你的盟友換取局勢資訊。',
+            '盤點手上的「優先採購書」與剩餘金幣，準備進入最終抉擇。'
+          ]
+        },
+        final: {
+          title: '終極審判｜看風向站勝方',
+          points: [
+            '中立陣營不用死守單邊！先仔細聆聽兩派 30 秒十字路口拉票演說，評估哪一邊票數會勝出。',
+            '牢記勝負判定：若最終票數平手，算「釋放耶穌」獲勝；「釘死耶穌」必須嚴格過半才贏。',
+            '投下穩贏的一票，並憑藉雄厚財力守住最高金幣，拿下全場唯一冠軍！'
+          ]
+        }
+      };
+
+      const roundTabs = document.querySelectorAll('.round-tab');
+      const roundDetailBox = document.getElementById('roundDetailBox');
+
+      function renderRound(key) {
+        const data = roundData[key];
+        roundTabs.forEach(t => t.classList.toggle('active', t.dataset.round === key));
+        roundDetailBox.innerHTML = `
+          <h3 style="font-size:1.12rem; color:var(--purple-main); margin-bottom:10px; font-weight:900;">${data.title}</h3>
+          <ul class="info-list">
+            ${data.points.map(p => `<li>${p}</li>`).join('')}
+          </ul>
+        `;
+      }
+
+      roundTabs.forEach(tab => {
+        tab.addEventListener('click', () => renderRound(tab.dataset.round));
+      });
+      renderRound('r1');
+
+      /* ============================================================
+         8. Step 5：出征前 30 秒防呆快篩
+         ============================================================ */
+      const checkItems = document.querySelectorAll('.check-item');
+      const departureBox = document.getElementById('departureBox');
+      const departureText = document.getElementById('departureText');
+
+      function updateChecklist() {
+        const checkedCount = document.querySelectorAll('.check-item.checked').length;
+        if (checkedCount === 3) {
+          departureBox.classList.add('ready');
+          departureText.style.color = 'var(--purple-main)';
+          departureText.textContent = '準備就緒！走進橄欖枝客棧，寫下你的抉擇吧。';
+        } else {
+          departureBox.classList.remove('ready');
+          departureText.style.color = 'var(--ink-sub)';
+          departureText.textContent = `請依序勾選上方三項防呆確認（${checkedCount}/3）`;
+        }
+      }
+
+      checkItems.forEach(item => {
+        item.addEventListener('click', () => {
+          item.classList.toggle('checked');
+          updateChecklist();
+        });
+      });
+
+      /* ============================================================
+         9. 一鍵重置全部體驗
+         ============================================================ */
+      document.getElementById('resetAllBtn').addEventListener('click', () => {
+        resetSimulator();
+        btnQuest1.disabled = false;
+        btnQuest1.textContent = '向稅吏長談判買入「優先採購書」';
+        q1Status.textContent = '';
+        stampQ1.classList.remove('stamped');
+
+        btnQuest2.disabled = false;
+        btnQuest2.textContent = '交主控台撕毀「商會賄賂帳本」';
+        ledgerStage.classList.remove('torn');
+        stampQ2.classList.remove('stamped');
+
+        selectedGuest = null;
+        giftedGuests.clear();
+        guestBtns.forEach(b => b.classList.remove('selected', 'gifted'));
+        ['甲', '乙', '丙'].forEach(k => {
+          document.getElementById(`guestTag${k}`).textContent = '尚未贈送';
+        });
+        btnQuest3.disabled = false;
+        q3Count.textContent = '0';
+        q3Feedback.textContent = '';
+        stampQ3.classList.remove('stamped');
+
+        checkItems.forEach(i => i.classList.remove('checked'));
+        updateChecklist();
+
+        btnSideRelease.classList.remove('selected');
+        btnSideCrucify.classList.remove('selected');
+        needle.classList.remove('locked-left', 'locked-right');
+        compassTipBox.textContent = '中立陣營可自由決定最終立場，只要「投中最終多數勝方」即算站對邊！';
+
+        renderRound('r1');
+        goToStep(1);
+      });
+    })();
+  </script>
+</body>
+</html>
